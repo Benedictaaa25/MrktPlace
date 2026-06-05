@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKLE & CO</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f8f8;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(135deg,#ff69b4,#ffb6c1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+}
+
+.hero-content p{
+    margin:20px auto;
+    max-width:700px;
+    line-height:1.8;
+    font-size:1.2rem;
+}
+
+.hero button{
+    background:white;
+    color:#ff1493;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* SECTION */
+section{
+    padding:60px 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+    color:#ff1493;
+}
+
+.about{
+    background:white;
+    text-align:center;
+}
+
+.about p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.info-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+/* SEARCH */
+.search-box{
+    max-width:600px;
+    margin:0 auto 30px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:16px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.price{
+    color:#ff1493;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#ff69b4;
+    color:white;
+    cursor:pointer;
+}
+
+/* CART */
+.cart{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-top:40px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.remove{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.total{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.checkout{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="hero-content">
+<h1>✨ SPARKLE & CO ✨</h1>
+
+<p>
+Menyediakan berbagai aksesoris handmade
+dengan desain unik, kualitas terbaik,
+dan harga yang terjangkau.
+</p>
+
+<button onclick="document.getElementById('produk').scrollIntoView()">
+Lihat Produk
+</button>
+
+</div>
+</section>
+
+<section class="about">
+<h2 class="title">Tentang Kami</h2>
+
+<p>
+SPARKLE & CO adalah toko aksesoris handmade
+yang menyediakan gelang, kalung, cincin,
+dan berbagai produk custom untuk hadiah
+maupun koleksi pribadi.
+</p>
+</section>
+
+<section>
+<h2 class="title">Informasi Toko</h2>
+
+<div class="info">
+
+<div class="info-box">
+<h3>📍 Lokasi</h3>
+<p>Bogor, Jawa Barat</p>
+</div>
+
+<div class="info-box">
+<h3>📦 Pengiriman</h3>
+<p>Seluruh Indonesia</p>
+</div>
+
+<div class="info-box">
+<h3>⭐ Rating</h3>
+<p>4.9 / 5.0</p>
+</div>
+
+</div>
+</section>
+
+<section id="produk">
+
+<h2 class="title">Produk Kami</h2>
+
+<div class="search-box">
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 Cari produk..."
+onkeyup="searchProduct()">
+</div>
+
+<div class="products">
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?1">
+<div class="card-content">
+<h3>Gelang Daisy</h3>
+<p class="price">Rp 8.000</p>
+<button onclick="addToCart('Gelang Daisy',8000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?2">
+<div class="card-content">
+<h3>Gelang Pastel</h3>
+<p class="price">Rp 10.000</p>
+<button onclick="addToCart('Gelang Pastel',10000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?3">
+<div class="card-content">
+<h3>Kalung Custom</h3>
+<p class="price">Rp 15.000</p>
+<button onclick="addToCart('Kalung Custom',15000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?4">
+<div class="card-content">
+<h3>Kalung Couple</h3>
+<p class="price">Rp 18.000</p>
+<button onclick="addToCart('Kalung Couple',18000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?5">
+<div class="card-content">
+<h3>Cincin Silver</h3>
+<p class="price">Rp 12.000</p>
+<button onclick="addToCart('Cincin Silver',12000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?6">
+<div class="card-content">
+<h3>Cincin Love</h3>
+<p class="price">Rp 14.000</p>
+<button onclick="addToCart('Cincin Love',14000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?7">
+<div class="card-content">
+<h3>Gelang Butterfly</h3>
+<p class="price">Rp 11.000</p>
+<button onclick="addToCart('Gelang Butterfly',11000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?8">
+<div class="card-content">
+<h3>Kalung Moon</h3>
+<p class="price">Rp 20.000</p>
+<button onclick="addToCart('Kalung Moon',20000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?9">
+<div class="card-content">
+<h3>Cincin Rose Gold</h3>
+<p class="price">Rp 22.000</p>
+<button onclick="addToCart('Cincin Rose Gold',22000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?10">
+<div class="card-content">
+<h3>Gelang Sakura</h3>
+<p class="price">Rp 9.000</p>
+<button onclick="addToCart('Gelang Sakura',9000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?11">
+<div class="card-content">
+<h3>Kalung Star</h3>
+<p class="price">Rp 17.000</p>
+<button onclick="addToCart('Kalung Star',17000)">Tambah Keranjang</button>
+</div>
+</div>
+
+<div class="card product-card">
+<img src="https://picsum.photos/400/300?12">
+<div class="card-content">
+<h3>Cincin Diamond</h3>
+<p class="price">Rp 25.000</p>
+<button onclick="addToCart('Cincin Diamond',25000)">Tambah Keranjang</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 Keranjang Belanja</h2>
+<br>
+<div id="cartItems">Belum ada produk dipilih</div>
+
+<div class="total">
+Total: Rp <span id="total">0</span>
+</div>
+
+<button class="checkout" onclick="checkoutWhatsApp()">
+Checkout WhatsApp
+</button>
+</div>
+
+</section>
+
+<footer>
+© 2026 SPARKLE & CO
+</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+    cart.push({name,price});
+    updateCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    updateCart();
+}
+
+function updateCart(){
+
+    const cartItems=document.getElementById("cartItems");
+    const total=document.getElementById("total");
+
+    if(cart.length===0){
+        cartItems.innerHTML="Belum ada produk dipilih";
+        total.innerText="0";
+        return;
+    }
+
+    let html="";
+    let jumlah=0;
+
+    cart.forEach((item,index)=>{
+        jumlah+=item.price;
+
+        html+=`
+        <div class="cart-item">
+            <span>${item.name} (Rp ${item.price.toLocaleString()})</span>
+            <button class="remove"
+            onclick="removeItem(${index})">
+            Hapus
+            </button>
+        </div>`;
+    });
+
+    cartItems.innerHTML=html;
+    total.innerText=jumlah.toLocaleString();
+}
+
+function searchProduct(){
+
+    let keyword=
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    let products=
+    document.querySelectorAll(".product-card");
+
+    products.forEach(product=>{
+
+        let name=
+        product.querySelector("h3")
+        .textContent
+        .toLowerCase();
+
+        if(name.includes(keyword)){
+            product.style.display="block";
+        }else{
+            product.style.display="none";
+        }
+    });
+}
+
+function checkoutWhatsApp(){
+
+    if(cart.length===0){
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    let pesan=
+    "Halo, saya ingin memesan:%0A%0A";
+
+    cart.forEach(item=>{
+        pesan+=`• ${item.name} - Rp ${item.price}%0A`;
+    });
+
+    let total=
+    cart.reduce((a,b)=>a+b.price,0);
+
+    pesan+=`%0ATotal: Rp ${total}`;
+
+    window.open(
+    "https://wa.me/6281234567890?text="+pesan,
+    "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
